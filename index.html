@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chapter 4: Hazrat Asma Vocabulary Test</title>
+<style>
+  body { 
+    font-family: "Poppins", sans-serif; 
+    background: linear-gradient(135deg, #001233, #002f6c, #003d99); 
+    color: #fff; 
+    text-align: center; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  header { 
+    background: linear-gradient(90deg, #001c45, #004aad); 
+    padding: 18px; 
+    font-size: 22px; 
+    font-weight: 700; 
+    color: #ffd700; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); 
+    letter-spacing: 1px; 
+  }
+
+  header span { color: #ffffff; }
+  header img { width: 22px; height: 22px; vertical-align: middle; margin-right: 6px; }
+
+  h1 { 
+    font-size: 30px; 
+    margin-top: 20px; 
+    font-weight: 700; 
+    color: #00e6e6; 
+    text-shadow: 0 0 10px rgba(0,230,230,0.7); 
+  }
+
+  .vocab-heading-block { 
+    background: linear-gradient(135deg, rgba(255,0,0,0.15), rgba(255,0,0,0.1)); 
+    border: 2px solid red;
+    border-radius: 14px; 
+    display: inline-block; 
+    padding: 14px 35px; 
+    margin-top: 12px; 
+    color: #ffd700; 
+    font-size: 26px; 
+    font-weight: 700; 
+    text-shadow: 0 0 8px rgba(255,215,0,0.5); 
+    box-shadow: 0 0 15px rgba(255,0,0,0.3); 
+  }
+
+  #game { 
+    max-width: 520px; 
+    margin: 35px auto; 
+    background: rgba(255,255,255,0.08); 
+    border-radius: 20px; 
+    padding: 30px; 
+    box-shadow: 0 0 35px rgba(0,0,0,0.5); 
+    backdrop-filter: blur(5px); 
+  }
+
+  #word { 
+    font-size: 32px; 
+    font-weight: bold; 
+    color: #ffffff; 
+    margin-bottom: 20px; 
+    text-shadow: 1px 1px 6px rgba(255,255,255,0.6); 
+    letter-spacing: 1px; 
+  }
+
+  .option { 
+    background: rgba(0,0,0,0.5); 
+    border: 2px solid transparent; 
+    border-radius: 14px; 
+    padding: 20px; 
+    margin: 15px 0; 
+    font-size: 22px; 
+    font-weight: 600; 
+    color: #fff; 
+    transition: all 0.3s ease; 
+    cursor: pointer; 
+    letter-spacing: 1px; 
+  }
+
+  .option:hover { 
+    background: linear-gradient(90deg, rgba(255,215,0,0.15), rgba(0,230,230,0.1)); 
+    border-color: #00e6e6; 
+    box-shadow: 0 0 18px rgba(0,230,230,0.4); 
+    transform: scale(1.03); 
+  }
+
+  .correct { 
+    background: linear-gradient(90deg, #059669, #10b981) !important; 
+    border-color: #22c55e; 
+    box-shadow: 0 0 18px rgba(34,197,94,0.7); 
+  }
+
+  .wrong { 
+    background: linear-gradient(90deg, #991b1b, #dc2626) !important; 
+    border-color: #f87171; 
+    box-shadow: 0 0 15px rgba(248,113,113,0.6); 
+  }
+
+  #result { 
+    font-size: 22px; 
+    margin-top: 20px; 
+    color: #ffd700; 
+    text-shadow: 0 0 5px rgba(255,215,0,0.5); 
+  }
+
+  #feedback { 
+    font-size: 22px; 
+    font-weight: bold; 
+    margin-top: 15px; 
+  }
+
+  #restart { 
+    background: linear-gradient(90deg, #007c91, #00b3b3); 
+    color: #fff; 
+    border: none; 
+    padding: 12px 28px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    display: none; 
+    margin-top: 20px; 
+    transition: 0.3s; 
+    box-shadow: 0 0 10px rgba(0,179,179,0.4); 
+  }
+
+  #restart:hover { 
+    background: linear-gradient(90deg, #0099a8, #00dcdc); 
+    transform: scale(1.05); 
+  }
+
+  #bottom-controls { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 15px; 
+    margin-top: 25px; 
+    flex-wrap: wrap; 
+  }
+
+  .extra-btn, #score, #wrongCount { 
+    background: linear-gradient(135deg, #003d99, #006ad5); 
+    border: none; 
+    color: #fff; 
+    padding: 12px 24px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    transition: 0.3s; 
+    box-shadow: 0 0 10px rgba(0,106,213,0.4); 
+  }
+
+  .extra-btn:hover { 
+    background: linear-gradient(135deg, #005bb5, #0088ff); 
+    transform: scale(1.05); 
+  }
+
+  #set-selection { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 25px; 
+    max-width: 650px; 
+    margin: 50px auto; 
+  }
+
+  .set-btn { 
+    background: linear-gradient(135deg, #004aad, #0073e6); 
+    color: white; 
+    padding: 26px; 
+    border-radius: 16px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    width: 45%; 
+    transition: 0.3s; 
+    box-shadow: 0 0 18px rgba(0,0,0,0.3); 
+    letter-spacing: 0.5px; 
+    font-weight: 700; 
+  }
+
+  .set-btn:hover { 
+    background: linear-gradient(135deg, #0073e6, #00aaff); 
+    box-shadow: 0 0 20px rgba(0,170,255,0.5); 
+    transform: scale(1.05); 
+  }
+
+  #back-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: linear-gradient(135deg, #004aad, #0073e6);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    display: none;
+  }
+
+  @media(max-width:600px){ 
+    #game { width: 90%; padding: 18px; } 
+    h1 { font-size: 24px; } 
+    #word { font-size: 26px; } 
+    .option { font-size: 20px; padding: 16px; } 
+    .set-btn { width: 80%; font-size: 16px; } 
+    header img { width: 18px; height: 18px; } 
+    .vocab-heading-block { font-size: 22px; padding: 10px 24px; } 
+    #back-btn { top: 10px; right: 10px; font-size: 14px; padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  Shaheen School & Coaching Center <br>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  <span>03138682068</span>
+</header>
+
+<h1>Unit 4: Hazrat Asma</h1>
+<div class="vocab-heading-block">Vocabulary Test</div>
+
+<button id="back-btn" onclick="goBack()">⬅ Back to Sets</button>
+
+<div id="set-selection">
+  <div class="set-btn" onclick="startSet(0)">Set 1 (Words 1–20)</div>
+  <div class="set-btn" onclick="startSet(1)">Set 2 (Words 21–40)</div>
+  <div class="set-btn" onclick="startSet(2)">Set 3 (Words 41–60)</div>
+  <div class="set-btn" onclick="startSet(3)">Set 4 (Words 61–80)</div>
+</div>
+
+<div id="game" style="display:none;">
+  <div id="word">Loading...</div>
+  <div id="options"></div>
+  <div id="result"></div>
+  <div id="feedback"></div>
+  <button id="restart">Restart Game</button>
+
+  <div id="bottom-controls">
+    <div id="score">Correct: 0 / 0</div> 
+    <div id="wrongCount">Wrong: 0</div>
+    <button class="extra-btn" onclick="restartGame()">🔄 Reset</button>
+  </div>
+</div>
+
+<script>
+// Vocabulary for Chapter 4 (Hazrat Asma)
+const vocab = [
+  // Set 1
+  {word:"Asma", meaning:"Name of a noble personality (اعلی شخصیت کا نام)"},
+  {word:"Virtuous", meaning:"having high moral standards (نیک)"},
+  {word:"Bravery", meaning:"courageous behavior (شجاعت)"},
+  {word:"Piety", meaning:"devotion to Allah (تقوی)"},
+  {word:"Charity", meaning:"helping others (صدقہ)"},
+  {word:"Wisdom", meaning:"ability to make good decisions (حکمت)"},
+  {word:"Faith", meaning:"belief in Allah (ایمان)"},
+  {word:"Patience", meaning:"ability to wait calmly (صبر)"},
+  {word:"Generosity", meaning:"willingness to give (سخاوت)"},
+  {word:"Integrity", meaning:"honesty and strong moral principles (دیانتداری)"},
+  {word:"Compassion", meaning:"showing concern for others (ہمدردی)"},
+  {word:"Kindness", meaning:"being friendly and considerate (مہربانی)"},
+  {word:"Leadership", meaning:"ability to guide others (رہنمائی)"},
+  {word:"Influence", meaning:"power to affect others (اثر)"},
+  {word:"Resilience", meaning:"ability to recover quickly (لچک)"},
+  {word:"Dedication", meaning:"commitment to a task (وقفیت)"},
+  {word:"Humility", meaning:"being humble (انکساری)"},
+  {word:"Respect", meaning:"consideration for others (عزت)"},
+  {word:"Honesty", meaning:"truthfulness (ایمانداری)"},
+  {word:"Faithfulness", meaning:"loyalty (وفاداری)"},
+  // Set 2
+  {word:"Courage", meaning:"ability to face danger (حوصلہ)"},
+  {word:"Obedience", meaning:"following instructions (اطاعت)"},
+  {word:"Nobility", meaning:"high moral character (بلندی)"},
+  {word:"Virtue", meaning:"moral excellence (نیکی)"},
+  {word:"Blessings", meaning:"divine favors (رحمتیں)"},
+  {word:"Guidance", meaning:"help to act correctly (رہنمائی)"},
+  {word:"Devotion", meaning:"strong love for Allah (محبت الہی)"},
+  {word:"Righteousness", meaning:"acting according to Allah's commands (صالحیت)"},
+  {word:"Trustworthiness", meaning:"reliability (قابل اعتماد)"},
+  {word:"Selflessness", meaning:"concern for others (غیر خود غرض)"},
+  {word:"Patronage", meaning:"support or protection (سرپرستی)"},
+  {word:"Gratitude", meaning:"thankfulness (شکرگزاری)"},
+  {word:"Faithful", meaning:"loyal and steadfast (وفادار)"},
+  {word:"Devout", meaning:"deeply religious (پرہیزگار)"},
+  {word:"Obedient", meaning:"complying with commands (فرمانبردار)"},
+  {word:"Trust", meaning:"confidence in someone (اعتماد)"},
+  {word:"Noble deeds", meaning:"good actions (نیک اعمال)"},
+  {word:"Moral strength", meaning:"inner strength for good (اخلاقی طاقت)"},
+  {word:"Role model", meaning:"someone to emulate (نمونہ کردار)"},
+  {word:"Exemplary", meaning:"worthy of imitation (مثالی)"},
+  // Set 3
+  {word:"Honor", meaning:"high respect (عزت)"},
+  {word:"Sacrifice", meaning:"giving up something for others (قربانی)"},
+  {word:"Uprightness", meaning:"moral integrity (درست کردار)"},
+  {word:"Faithful servant", meaning:"loyal follower (وفادار خادم)"},
+  {word:"Devotion to family", meaning:"love and care for family (خاندانی محبت)"},
+  {word:"Leadership skills", meaning:"ability to guide others (رہنمائی کی صلاحیت)"},
+  {word:"Commitment", meaning:"dedication to duty (عزم)"},
+  {word:"Encouragement", meaning:"support and motivation (حوصلہ افزائی)"},
+  {word:"Guided life", meaning:"life according to principles (رہنمائی والی زندگی)"},
+  {word:"Blessed life", meaning:"life filled with blessings (مبارک زندگی)"},
+  {word:"Exemplary character", meaning:"ideal moral quality (مثالی کردار)"},
+  {word:"Respected figure", meaning:"person admired by others (معزز شخصیت)"},
+  {word:"Devoted", meaning:"dedicated (وفادار)"},
+  {word:"Prayerful", meaning:"habitually praying (نمازی)"},
+  {word:"Altruistic", meaning:"selfless (غیر خود غرض)"},
+  {word:"Dignified", meaning:"having pride and respect (باوقار)"},
+  {word:"Benevolent", meaning:"kind and charitable (نیک دل)"},
+  {word:"Faith-driven", meaning:"guided by faith (ایمان پر مبنی)"},
+  {word:"Virtuous acts", meaning:"good deeds (نیک اعمال)"},
+  {word:"Praiseworthy", meaning:"deserving admiration (ستائش کے قابل)"},
+  // Set 4
+  {word:"Inspirational", meaning:"motivating others (حوصلہ افزا)"},
+  {word:"Role model for women", meaning:"example for others (خواتین کے لیے نمونہ)"},
+  {word:"Spiritual growth", meaning:"advancement in faith (روحانی ترقی)"},
+  {word:"Guided by principles", meaning:"following values (اصولوں کی پیروی)"},
+  {word:"Noble lineage", meaning:"high status family (اعلی خاندان)"},
+  {word:"Respected personality", meaning:"admired individual (معزز شخصیت)"},
+  {word:"Altruism", meaning:"selfless concern (غیر خود غرضی)"},
+  {word:"Pious life", meaning:"religiously devoted life (نیک زندگی)"},
+  {word:"Compassionate heart", meaning:"kind and caring (ہمدرد دل)"},
+  {word:"Role in society", meaning:"contribution to community (سماج میں کردار)"},
+  {word:"Empathy", meaning:"ability to understand others (ہمدردی)"},
+  {word:"Faithful follower", meaning:"loyal believer (وفادار پیروکار)"},
+  {word:"Guided decisions", meaning:"making right choices (رہنمائی والے فیصلے)"},
+  {word:"Blessed deeds", meaning:"rewarded good actions (مبارک اعمال)"},
+  {word:"Enduring legacy", meaning:"lasting impact (پائیدار وراثت)"},
+  {word:"Exalted character", meaning:"high moral personality (اعلی کردار)"},
+  {word:"Upright deeds", meaning:"honest actions (درست اعمال)"},
+  {word:"Model behavior", meaning:"example for others (نمونہ طرز عمل)"},
+  {word:"Esteemed figure", meaning:"respected person (معزز شخصیت)"},
+  {word:"Virtuous life", meaning:"life full of morals (نیک زندگی)"}
+];
+
+let current=0, score=0, total=0, wrong=0, currentSet=[];
+const wordDiv=document.getElementById("word");
+const optionsDiv=document.getElementById("options");
+const resultDiv=document.getElementById("result");
+const feedbackDiv=document.getElementById("feedback");
+const scoreDiv=document.getElementById("score");
+const wrongDiv=document.getElementById("wrongCount");
+const restartBtn=document.getElementById("restart");
+const backBtn=document.getElementById("back-btn");
+
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}}
+
+function startSet(setIndex){
+  document.getElementById("set-selection").style.display="none";
+  document.getElementById("game").style.display="block";
+  backBtn.style.display="inline-block";
+  currentSet=vocab.slice(setIndex*20,(setIndex+1)*20);
+  score=0;wrong=0;current=0;total=currentSet.length;
+  scoreDiv.textContent=`Correct: 0 / ${total}`;
+  wrongDiv.textContent=`Wrong: 0`;
+  loadWord();
+}
+
+function loadWord(){
+  resultDiv.textContent="";
+  feedbackDiv.textContent="";
+  optionsDiv.innerHTML="";
+  if(current>=currentSet.length){
+    wordDiv.textContent="🎉 Game Complete!";
+    resultDiv.innerHTML=`Your Final Score: <b>${score}/${currentSet.length}</b>`;
+    restartBtn.style.display="inline-block";
+    return;
+  }
+  const w=currentSet[current];
+  wordDiv.textContent=w.word.toUpperCase();
+  let options=[w.meaning];
+  while(options.length<3){
+    const random=currentSet[Math.floor(Math.random()*currentSet.length)].meaning;
+    if(!options.includes(random)) options.push(random);
+  }
+  shuffleArray(options);
+  options.forEach(opt=>{
+    const btn=document.createElement("div");
+    btn.classList.add("option");
+    btn.textContent=opt;
+    btn.onclick=()=>checkAnswer(btn,opt===w.meaning);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, correct){
+  const allOptions=document.querySelectorAll(".option");
+  const correctOpt=[...allOptions].find(o=>o.textContent===currentSet[current].meaning);
+
+  if(correct){
+    btn.classList.add("correct");
+    score++;
+    feedbackDiv.style.color="lime";
+    feedbackDiv.textContent="✅ Correct";
+  } else{
+    btn.classList.add("wrong");
+    wrong++;
+    wrongDiv.textContent=`Wrong: ${wrong}`;
+    if(correctOpt) correctOpt.classList.add("correct");
+    feedbackDiv.style.color="red";
+    feedbackDiv.textContent="❌ Wrong";
+  }
+  scoreDiv.textContent=`Correct: ${score} / ${total}`;
+  allOptions.forEach(o=>o.style.pointerEvents="none");
+  setTimeout(()=>{current++;loadWord();},2000);
+}
+
+function restartGame(){
+  document.getElementById("game").style.display="none";
+  document.getElementById("set-selection").style.display="flex";
+  backBtn.style.display="none";
+  score=0;wrong=0;current=0;
+  feedbackDiv.textContent="";
+  resultDiv.textContent="";
+  restartBtn.style.display="none";
+  scoreDiv.textContent=`Correct: 0 / 0`;
+  wrongDiv.textContent=`Wrong: 0`;
+}
+
+function goBack(){
+  document.getElementById("game").style.display="none";
+  document.getElementById("set-selection").style.display="flex";
+  backBtn.style.display="none";
+}
+</script>
+</body>
+</html>
